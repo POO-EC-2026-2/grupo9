@@ -102,6 +102,16 @@ Os dados ficam no arquivo `adocao.db`, criado na pasta de onde o programa é ini
 | Registro de cuidados | `Cuidado` | `CuidadoService` |
 | Gerenciamento de usuários | `Usuario` | `UsuarioService` |
 
+## Diagramas
+
+### Casos de uso
+![Diagrama de casos de uso](docs/diagramas/imagem/diagramaCasoDeUso.png)
+
+### Classes (Modelo)
+![Diagrama de classes](docs/diagramas/imagem/diagramaDeClasseModelo.png)
+
+Os demais diagramas (arquitetura e sequência) estão em [docs/diagramas/diagramas.md](docs/diagramas/diagramas.md).
+
 ## Participantes e Cargos
 
 **Líder:** FILIPE SOUZA DA CRUZ SANTOS  
