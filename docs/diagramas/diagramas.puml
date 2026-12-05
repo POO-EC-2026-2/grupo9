@@ -1,1 +1,292 @@
 
+
+' 1. DIAGRAMA DE CASOS DE USO
+' ---------------------------------------------------------------------
+@startuml 1-casos-de-uso
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+actor "Adotante" as Adotante
+actor "Membro da equipe" as Equipe
+actor "Voluntário" as Voluntario
+actor "Veterinário" as Veterinario
+actor "Administrador" as Admin
+
+Voluntario --|> Equipe
+Veterinario --|> Equipe
+Admin --|> Equipe
+
+rectangle "Sistema de Adoção de Animais Domésticos" {
+  usecase "Entrar no sistema" as UC_Entrar
+
+  usecase "Criar conta de adotante" as UC_Conta
+  usecase "Consultar pets\n(filtrar por espécie)" as UC_Consultar
+  usecase "Ver perfil e fotos do pet" as UC_Perfil
+  usecase "Enviar pergunta sobre o pet" as UC_Pergunta
+  usecase "Solicitar adoção" as UC_Solicitar
+  usecase "Acompanhar minhas\nsolicitações" as UC_Acompanhar
+  usecase "Editar meu cadastro" as UC_Editar
+
+  usecase "Controlar solicitações\nde adoção" as UC_Solicitacoes
+  usecase "Aprovar adoção" as UC_Aprovar
+  usecase "Recusar solicitação" as UC_Recusar
+  usecase "Gerenciar adotantes" as UC_Adotantes
+  usecase "Registrar cuidados\nde saúde" as UC_Cuidados
+  usecase "Consultar próximos\nvencimentos" as UC_Vencimentos
+  usecase "Gerenciar pets" as UC_Pets
+  usecase "Gerenciar usuários\nda equipe" as UC_Usuarios
+}
+
+Adotante --> UC_Entrar
+Adotante --> UC_Conta
+Adotante --> UC_Consultar
+Adotante --> UC_Perfil
+Adotante --> UC_Acompanhar
+Adotante --> UC_Editar
+
+UC_Pergunta .up.> UC_Perfil : <<extend>>
+UC_Solicitar .up.> UC_Perfil : <<extend>>
+
+Equipe --> UC_Entrar
+
+Voluntario --> UC_Solicitacoes
+Voluntario --> UC_Adotantes
+Veterinario --> UC_Cuidados
+Admin --> UC_Solicitacoes
+Admin --> UC_Adotantes
+Admin --> UC_Cuidados
+Admin --> UC_Pets
+Admin --> UC_Usuarios
+
+UC_Aprovar .up.> UC_Solicitacoes : <<extend>>
+UC_Recusar .up.> UC_Solicitacoes : <<extend>>
+UC_Vencimentos .up.> UC_Cuidados : <<extend>>
+
+note bottom of UC_Pets
+  Cadastrar, editar e remover pets
+  (somente Administrador).
+end note
+@enduml
+
+
+' ---------------------------------------------------------------------
+' 2. DIAGRAMA DE CLASSES - MODELO
+' ---------------------------------------------------------------------
+@startuml 2-classes-dominio
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+hide empty members
+left to right direction
+
+enum StatusPet {
+  DISPONIVEL
+  ADOTADO
+  INDISPONIVEL
+}
+
+enum StatusAdocao {
+  PENDENTE
+  EM_ANALISE
+  APROVADA
+  RECUSADA
+  CANCELADA
+  + isAberta() : boolean
+}
+
+enum TipoCuidado {
+  VACINA
+  MEDICAMENTO
+  ATENDIMENTO
+}
+
+enum PerfilUsuario {
+  ADMINISTRADOR
+  VOLUNTARIO
+  VETERINARIO
+}
+
+class Pet {
+  - id : int
+  - nome : String
+  - especie : String
+  - sexo : String
+  - porte : String
+  - idade : String
+  - descricao : String
+  - fotos : String
+  - castrado : boolean
+  - vermifugado : boolean
+  - conviveComCriancas : boolean
+  - conviveComOutrosAnimais : boolean
+  - observacoes : String
+  - status : StatusPet
+  - dataCadastro : Date
+}
+
+class Adotante {
+  - id : int
+  - nome : String
+  - telefone : String
+  - endereco : String
+  - email : String
+  - dataCadastro : Date
+  - senhaHash : String
+  - salt : String
+}
+
+class Usuario {
+  - id : int
+  - nome : String
+  - login : String
+  - senhaHash : String
+  - salt : String
+  - perfil : PerfilUsuario
+  - ativo : boolean
+}
+
+class SolicitacaoAdocao {
+  - id : int
+  - status : StatusAdocao
+  - dataSolicitacao : Date
+  - dataAtualizacao : Date
+  - observacao : String
+}
+
+class Cuidado {
+  - id : int
+  - tipo : TipoCuidado
+  - descricao : String
+  - data : Date
+  - proximaData : Date
+  - observacao : String
+}
+
+class Pergunta {
+  - id : int
+  - texto : String
+  - data : Date
+}
+
+SolicitacaoAdocao "*" --> "1" Pet : pet
+SolicitacaoAdocao "*" --> "1" Adotante : adotante
+SolicitacaoAdocao "*" --> "0..1" Usuario : responsavel
+Cuidado "*" --> "1" Pet : pet
+Cuidado "*" --> "1" Usuario : responsavel
+Pergunta "*" --> "1" Pet : pet
+Pergunta "*" --> "1" Adotante : adotante
+
+Pet --> StatusPet
+SolicitacaoAdocao --> StatusAdocao
+Cuidado --> TipoCuidado
+Usuario --> PerfilUsuario
+@enduml
+
+
+' ---------------------------------------------------------------------
+' 3. DIAGRAMA DE SEQUENCIA - LOGIN
+' ---------------------------------------------------------------------
+@startuml 4-sequencia-login
+skinparam shadowing false
+autonumber
+
+actor "Usuário" as U
+participant TelaLogin
+participant AcessoService
+participant UsuarioService
+participant AdotanteService
+database Banco
+
+U -> TelaLogin : informa login e senha
+TelaLogin -> AcessoService : entrar(login, senha)
+AcessoService -> UsuarioService : autenticar(login, senha)
+UsuarioService -> Banco : busca usuário pelo login
+Banco --> UsuarioService : usuário (ou vazio)
+
+alt usuário ativo e senha confere
+  UsuarioService --> AcessoService : Usuario
+  AcessoService --> TelaLogin : Sessao.daEquipe(usuario)
+  TelaLogin --> U : abre a área da equipe
+else não é da equipe
+  UsuarioService --> AcessoService : vazio
+  AcessoService -> AdotanteService : autenticar(email, senha)
+  AdotanteService -> Banco : busca adotante pelo e-mail
+  Banco --> AdotanteService : adotante (ou vazio)
+  alt adotante com conta e senha confere
+    AdotanteService --> AcessoService : Adotante
+    AcessoService --> TelaLogin : Sessao.doAdotante(adotante)
+    TelaLogin --> U : abre a área do adotante
+  else credenciais inválidas
+    AdotanteService --> AcessoService : vazio
+    AcessoService --> TelaLogin : vazio
+    TelaLogin --> U : mensagem de erro
+  end
+end
+@enduml
+
+
+' ---------------------------------------------------------------------
+' 4. DIAGRAMA DE SEQUENCIA - SOLICITAR ADOCAO
+' ---------------------------------------------------------------------
+@startuml 5-sequencia-solicitar-adocao
+skinparam shadowing false
+autonumber
+
+actor Adotante
+participant PerfilPet
+participant App
+participant PetServiceSqlite
+participant AdocaoService
+database Banco
+
+Adotante -> PerfilPet : clica em "Adotar"
+PerfilPet -> App : adotar(pet)
+App -> PetServiceSqlite : solicitarAdocao(pet)
+PetServiceSqlite -> AdocaoService : solicitar(pet, adotante)
+AdocaoService -> Banco : busca o pet atual
+
+alt pet indisponível ou já existe pedido em andamento
+  AdocaoService --> PetServiceSqlite : IllegalStateException
+  PetServiceSqlite --> App : false
+  App --> Adotante : aviso "Você já pediu para adotar..."
+else pedido válido
+  AdocaoService -> Banco : cria SolicitacaoAdocao (PENDENTE)
+  AdocaoService --> PetServiceSqlite : solicitação criada
+  PetServiceSqlite --> App : true
+  App --> Adotante : aviso "Pedido enviado!"
+end
+@enduml
+
+
+' ---------------------------------------------------------------------
+' 5. DIAGRAMA DE SEQUENCIA - APROVAR ADOCAO
+' ---------------------------------------------------------------------
+@startuml 6-sequencia-aprovar-adocao
+skinparam shadowing false
+autonumber
+
+actor "Equipe\n(Administrador/Voluntário)" as Equipe
+participant TelaSolicitacoes
+participant AdocaoService
+database Banco
+
+Equipe -> TelaSolicitacoes : seleciona o pedido e clica em "Aprovar adoção"
+TelaSolicitacoes --> Equipe : pede confirmação
+Equipe -> TelaSolicitacoes : confirma
+TelaSolicitacoes -> AdocaoService : atualizarStatus(id, APROVADA, responsavel, obs)
+AdocaoService -> Banco : busca a solicitação
+
+alt solicitação já encerrada
+  AdocaoService --> TelaSolicitacoes : IllegalStateException
+  TelaSolicitacoes --> Equipe : aviso "Não foi possível atualizar"
+else solicitação em aberto
+  note over AdocaoService, Banco : tudo dentro de uma única transação
+  AdocaoService -> Banco : atualiza solicitação (APROVADA, responsável, data)
+  AdocaoService -> Banco : atualiza pet (status ADOTADO)
+  loop cada outro pedido aberto para o mesmo pet
+    AdocaoService -> Banco : atualiza pedido (RECUSADA)
+  end
+  AdocaoService --> TelaSolicitacoes : solicitação atualizada
+  TelaSolicitacoes --> Equipe : mensagem "Adoção aprovada!"
+end
+@enduml
