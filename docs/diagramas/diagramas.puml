@@ -1,45 +1,28 @@
 
 
-' 1. DIAGRAMA DE CASOS DE USO
+' 1. DIAGRAMAS DE CASOS DE USO
 ' ---------------------------------------------------------------------
-@startuml 1-casos-de-uso
+' 1 - Adotante
+@startuml 
 left to right direction
 skinparam packageStyle rectangle
 skinparam shadowing false
 
 actor "Adotante" as Adotante
-actor "Membro da equipe" as Equipe
-actor "Voluntário" as Voluntario
-actor "Veterinário" as Veterinario
-actor "Administrador" as Admin
-
-Voluntario --|> Equipe
-Veterinario --|> Equipe
-Admin --|> Equipe
 
 rectangle "Sistema de Adoção de Animais Domésticos" {
-  usecase "Entrar no sistema" as UC_Entrar
-
   usecase "Criar conta de adotante" as UC_Conta
+  usecase "Entrar no sistema" as UC_Entrar
   usecase "Consultar pets\n(filtrar por espécie)" as UC_Consultar
   usecase "Ver perfil e fotos do pet" as UC_Perfil
-  usecase "Enviar pergunta sobre o pet" as UC_Pergunta
+  usecase "Enviar pergunta\nsobre o pet" as UC_Pergunta
   usecase "Solicitar adoção" as UC_Solicitar
   usecase "Acompanhar minhas\nsolicitações" as UC_Acompanhar
   usecase "Editar meu cadastro" as UC_Editar
-
-  usecase "Controlar solicitações\nde adoção" as UC_Solicitacoes
-  usecase "Aprovar adoção" as UC_Aprovar
-  usecase "Recusar solicitação" as UC_Recusar
-  usecase "Gerenciar adotantes" as UC_Adotantes
-  usecase "Registrar cuidados\nde saúde" as UC_Cuidados
-  usecase "Consultar próximos\nvencimentos" as UC_Vencimentos
-  usecase "Gerenciar pets" as UC_Pets
-  usecase "Gerenciar usuários\nda equipe" as UC_Usuarios
 }
 
-Adotante --> UC_Entrar
 Adotante --> UC_Conta
+Adotante --> UC_Entrar
 Adotante --> UC_Consultar
 Adotante --> UC_Perfil
 Adotante --> UC_Acompanhar
@@ -47,16 +30,34 @@ Adotante --> UC_Editar
 
 UC_Pergunta .up.> UC_Perfil : <<extend>>
 UC_Solicitar .up.> UC_Perfil : <<extend>>
+@enduml
 
-Equipe --> UC_Entrar
+' 2 - Administrador
 
-Voluntario --> UC_Solicitacoes
-Voluntario --> UC_Adotantes
-Veterinario --> UC_Cuidados
-Admin --> UC_Solicitacoes
-Admin --> UC_Adotantes
-Admin --> UC_Cuidados
+@startuml 
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+actor "Administrador" as Admin
+
+rectangle "Sistema de Adoção de Animais Domésticos" {
+  usecase "Entrar no sistema" as UC_Entrar
+  usecase "Gerenciar pets" as UC_Pets
+  usecase "Gerenciar adotantes" as UC_Adotantes
+  usecase "Controlar solicitações\nde adoção" as UC_Solicitacoes
+  usecase "Aprovar adoção" as UC_Aprovar
+  usecase "Recusar solicitação" as UC_Recusar
+  usecase "Registrar cuidados\nde saúde" as UC_Cuidados
+  usecase "Consultar próximos\nvencimentos" as UC_Vencimentos
+  usecase "Gerenciar usuários\nda equipe" as UC_Usuarios
+}
+
+Admin --> UC_Entrar
 Admin --> UC_Pets
+Admin --> UC_Adotantes
+Admin --> UC_Solicitacoes
+Admin --> UC_Cuidados
 Admin --> UC_Usuarios
 
 UC_Aprovar .up.> UC_Solicitacoes : <<extend>>
@@ -67,13 +68,66 @@ note bottom of UC_Pets
   Cadastrar, editar e remover pets
   (somente Administrador).
 end note
+
+note bottom of UC_Usuarios
+  Cadastrar, desativar e reativar
+  membros da equipe
+  (somente Administrador).
+end note
 @enduml
+
+' 3 - Voluntário
+
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+actor "Voluntário" as Voluntario
+
+rectangle "Sistema de Adoção de Animais Domésticos" {
+  usecase "Entrar no sistema" as UC_Entrar
+  usecase "Controlar solicitações\nde adoção" as UC_Solicitacoes
+  usecase "Aprovar adoção" as UC_Aprovar
+  usecase "Recusar solicitação" as UC_Recusar
+  usecase "Gerenciar adotantes" as UC_Adotantes
+}
+
+Voluntario --> UC_Entrar
+Voluntario --> UC_Solicitacoes
+Voluntario --> UC_Adotantes
+
+UC_Aprovar .up.> UC_Solicitacoes : <<extend>>
+UC_Recusar .up.> UC_Solicitacoes : <<extend>>
+@enduml
+
+' 4 - Veterinário
+
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+actor "Veterinário" as Veterinario
+
+rectangle "Sistema de Adoção de Animais Domésticos" {
+  usecase "Entrar no sistema" as UC_Entrar
+  usecase "Registrar cuidados\nde saúde" as UC_Cuidados
+  usecase "Consultar próximos\nvencimentos" as UC_Vencimentos
+}
+
+Veterinario --> UC_Entrar
+Veterinario --> UC_Cuidados
+
+UC_Vencimentos .up.> UC_Cuidados : <<extend>>
+@enduml
+
 
 
 ' ---------------------------------------------------------------------
 ' 2. DIAGRAMA DE CLASSES - MODELO
 ' ---------------------------------------------------------------------
-@startuml 2-classes-dominio
+@startuml Modelo
 skinparam classAttributeIconSize 0
 skinparam shadowing false
 hide empty members
@@ -186,7 +240,7 @@ Usuario --> PerfilUsuario
 ' ---------------------------------------------------------------------
 ' 3. DIAGRAMA DE SEQUENCIA - LOGIN
 ' ---------------------------------------------------------------------
-@startuml 4-sequencia-login
+@startuml Login
 skinparam shadowing false
 autonumber
 
@@ -228,7 +282,7 @@ end
 ' ---------------------------------------------------------------------
 ' 4. DIAGRAMA DE SEQUENCIA - SOLICITAR ADOCAO
 ' ---------------------------------------------------------------------
-@startuml 5-sequencia-solicitar-adocao
+@startuml solicitar adocao
 skinparam shadowing false
 autonumber
 
@@ -261,7 +315,7 @@ end
 ' ---------------------------------------------------------------------
 ' 5. DIAGRAMA DE SEQUENCIA - APROVAR ADOCAO
 ' ---------------------------------------------------------------------
-@startuml 6-sequencia-aprovar-adocao
+@startuml aprovar adocao
 skinparam shadowing false
 autonumber
 
