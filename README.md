@@ -104,8 +104,8 @@ Os dados ficam no arquivo `adocao.db`, criado na pasta de onde o programa é ini
 
 ## Diagramas
 
-### Casos de uso
-![Diagrama de casos de uso](docs/diagramas/imagem/diagramaCasoDeUso.png)
+### Casos de uso (Adotante)
+![Diagrama de casos de uso](docs/diagramas/imagem/diagramaCasoDeUsoAdotante.png)
 
 ### Classes (Modelo)
 ![Diagrama de classes](docs/diagramas/imagem/diagramaDeClasseModelo.png)
