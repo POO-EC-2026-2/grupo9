@@ -19,6 +19,15 @@ Os principais conceitos e práticas explorados na arquitetura do sistema incluem
 * **Arquitetura e Relacionamentos:** Uso de interfaces (contratos) e composição para estruturar o domínio do sistema.
 * **Boas Práticas e Projeto:** Noções de modelagem UML (Diagrama de Classes) e aplicação introdutória de Padrões de Projeto (*Design Patterns*).
 
+## Funcionalidades
+
+- [x] Tela inicial do adotante com cards dos pets disponíveis
+- [x] Perfil detalhado do pet com galeria de fotos
+- [x] Menu lateral de navegação
+- [x] Cadastro de Adotantes
+- [ ] Cadastro de pets (em construção)
+- [ ] Fluxo de adoção (em construção)
+
 ## Participantes e Cargos
 
 **Líder:** FILIPE SOUZA DA CRUZ SANTOS  
