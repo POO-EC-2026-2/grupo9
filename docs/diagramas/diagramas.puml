@@ -10,7 +10,7 @@ skinparam shadowing false
 
 actor "Adotante" as Adotante
 
-rectangle "Sistema de Adoção Pets" {
+rectangle "Sistema de Adoção de Pets" {
   usecase "Criar conta de adotante" as UC_Conta
   usecase "Entrar no sistema" as UC_Entrar
   usecase "Consultar pets\n(filtrar por espécie)" as UC_Consultar
