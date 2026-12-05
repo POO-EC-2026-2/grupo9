@@ -10,7 +10,7 @@ skinparam shadowing false
 
 actor "Adotante" as Adotante
 
-rectangle "Sistema de Adoção de Animais Domésticos" {
+rectangle "Sistema de Adoção Pets" {
   usecase "Criar conta de adotante" as UC_Conta
   usecase "Entrar no sistema" as UC_Entrar
   usecase "Consultar pets\n(filtrar por espécie)" as UC_Consultar
@@ -41,7 +41,7 @@ skinparam shadowing false
 
 actor "Administrador" as Admin
 
-rectangle "Sistema de Adoção de Animais Domésticos" {
+rectangle "Sistema de Adoção de Pets" {
   usecase "Entrar no sistema" as UC_Entrar
   usecase "Gerenciar pets" as UC_Pets
   usecase "Gerenciar adotantes" as UC_Adotantes
@@ -85,7 +85,7 @@ skinparam shadowing false
 
 actor "Voluntário" as Voluntario
 
-rectangle "Sistema de Adoção de Animais Domésticos" {
+rectangle "Sistema de Adoção de Pets" {
   usecase "Entrar no sistema" as UC_Entrar
   usecase "Controlar solicitações\nde adoção" as UC_Solicitacoes
   usecase "Aprovar adoção" as UC_Aprovar
@@ -110,7 +110,7 @@ skinparam shadowing false
 
 actor "Veterinário" as Veterinario
 
-rectangle "Sistema de Adoção de Animais Domésticos" {
+rectangle "Sistema de Adoção de Pets" {
   usecase "Entrar no sistema" as UC_Entrar
   usecase "Registrar cuidados\nde saúde" as UC_Cuidados
   usecase "Consultar próximos\nvencimentos" as UC_Vencimentos
