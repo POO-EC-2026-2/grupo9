@@ -4,9 +4,19 @@ Documentação visual do **Sistema de Adoção de Animais Domésticos** (Grupo 9
 ## 1. Casos de uso
  
 Mostra o que cada tipo de usuário pode fazer no sistema. O adotante usa a área pública (catálogo, perfil do pet e pedidos de adoção), e a equipe (administrador, voluntário e veterinário) usa a área de gestão, de acordo com o perfil.
- 
-![Diagrama de casos de uso](imagem/diagramaCasoDeUso.png)
- 
+
+### Caso de uso - Adotante
+![Diagrama de casos de uso](imagem/diagramaCasoDeUsoAdotante.png)
+---
+### Caso de uso - Administrador
+![Diagrama de casos de uso](imagem/diagramasCasoDeUsoAdm.png)
+---
+### Caso de uso - Voluntário
+![Diagrama de casos de uso](imagem/diagramaCasoDeUsoVoluntario.png)
+---
+### Caso de uso - Veterinário
+![Diagrama de casos de uso](imagem/diagramaCasoDeUsoVeterinario.png)
+---
 **Permissões da equipe**
  
 | Caso de uso | Administrador | Voluntário | Veterinário |
