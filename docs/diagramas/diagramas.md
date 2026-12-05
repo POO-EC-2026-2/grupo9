@@ -26,14 +26,14 @@ As entidades guardadas no banco de dados (pacote `model`), com seus atributos, e
  
 ---
 
-## 4. Sequência: login
+## 3. Sequência: login
  
 O mesmo formulário atende a equipe (por usuário) e o adotante (por e-mail). O sistema tenta primeiro como equipe e, se não encontrar, como adotante.
  
 ![Diagrama de sequência do login](imagens/4-sequencia-login.png)
  
 ---
-## 5. Sequência: solicitar adoção
+## 4. Sequência: solicitar adoção
  
 O adotante clica em **Adotar** no perfil do pet. O sistema recusa o pedido se o pet estiver indisponível ou se já existir um pedido em andamento do mesmo adotante.
  
@@ -41,7 +41,7 @@ O adotante clica em **Adotar** no perfil do pet. O sistema recusa o pedido se o 
  
 ---
 
-## 6. Sequência: aprovar adoção
+## 5. Sequência: aprovar adoção
  
 A equipe aprova um pedido. Numa única transação, a solicitação passa a **Aprovada**, o pet passa a **Adotado** e os outros pedidos abertos para o mesmo pet são recusados.
  
