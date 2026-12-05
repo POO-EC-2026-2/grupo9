@@ -39,6 +39,69 @@ Os principais conceitos e práticas explorados na arquitetura do sistema incluem
 - JUnit 5 (testes)
 - Maven (Maven Wrapper incluído, não precisa instalar o Maven)
 
+## Como rodar
+
+Precisa só do JDK 21. O Maven é baixado automaticamente pelo wrapper na primeira execução.
+
+```
+cd frontend
+.\mvnw javafx:run     # Windows (PowerShell)
+./mvnw javafx:run      # Linux/Mac
+```
+
+Também dá para abrir a pasta `frontend` como projeto Maven no IntelliJ/VS Code e rodar a classe `com.grupo9.adocao.Launcher`.
+
+Para rodar os testes: `./mvnw test` (usam um SQLite em memória, sem mexer no `adocao.db`).
+
+## Login e perfis
+
+O app abre na tela de login. Dá para entrar com **e-mail** (adotante) ou **usuário** (equipe).
+
+| Quem | Como entra | O que vê no menu |
+|---|---|---|
+| Adotante | cria a conta em "Criar conta de adotante" | Todos os pets, Cachorros, Gatos, Minhas solicitações, Editar cadastro |
+| Administrador | usuário `admin` / `admin123` | Solicitações, Pets, Adotantes, Cuidados, Usuários |
+| Voluntário | cadastrado pelo administrador | Solicitações e Adotantes |
+| Veterinário | cadastrado pelo administrador | Cuidados |
+
+Adotante de demonstração: `adotante@exemplo.com` / `adotante123`.
+
+## Telas
+
+A janela tem um **menu lateral** azul à esquerda, um **rodapé** verde embaixo e o conteúdo no centro. As cores ficam em `src/main/resources/com/grupo9/adocao/estilo.css`.
+
+**Área do adotante**
+
+- **Tela inicial** (`TelaInicialAdotante`): pets em blocos, três por linha, com imagem, nome, espécie, sexo, porte e idade. Com mais pets, aparece a barra de rolagem. O menu filtra por **Todos os pets**, **Cachorros** e **Gatos**.
+- **Perfil do pet** (`PerfilPet`): abre ao clicar num bloco. Mostra mais informações, a descrição, a galeria de fotos e os botões **Adotar** e **Voltar**.
+- **Minhas solicitações**: acompanha o andamento dos pedidos de adoção.
+- **Editar cadastro** (`TelaCadastroAdotante`): atualiza os dados pessoais.
+
+**Área da equipe** (de acordo com o perfil)
+
+- **Solicitações** (`TelaSolicitacoes`): consulta os pedidos, coloca em análise, aprova, recusa ou exclui. Ao aprovar, o pet passa a "Adotado" e os outros pedidos abertos para ele são recusados.
+- **Pets** (`TelaGerenciarPets` e `TelaFormularioPet`): cadastrar, editar e remover pets, com fotos.
+- **Adotantes** (`TelaAdotantes`): cadastrar, editar e remover adotantes.
+- **Cuidados** (`TelaCuidados`): registrar vacinas, medicamentos e atendimentos de cada pet.
+- **Usuários** (`TelaUsuarios`): cadastrar, desativar e reativar membros da equipe.
+
+## Imagens
+
+- **Fotos de exemplo:** ficam em `src/main/resources/imagens/` e são referenciadas pelo caminho, por exemplo `"/imagens/thor-1.jpg"`.
+- **Fotos escolhidas no cadastro de pet:** são copiadas para a pasta `fotos/`, ao lado do `adocao.db`.
+
+## Banco de dados (SQLite + ORMLite)
+
+Os dados ficam no arquivo `adocao.db`, criado na pasta de onde o programa é iniciado (as tabelas são criadas sozinhas). Na primeira execução o banco recebe dados de exemplo (`DadosIniciais`): 5 pets, um adotante de demonstração e o usuário `admin`.
+
+| Funcionalidade | Entidade | Serviço |
+|---|---|---|
+| Cadastro de pets | `Pet` | `CadastroPetService` |
+| Cadastro de adotantes | `Adotante` | `AdotanteService` |
+| Controle das adoções | `SolicitacaoAdocao` | `AdocaoService` |
+| Registro de cuidados | `Cuidado` | `CuidadoService` |
+| Gerenciamento de usuários | `Usuario` | `UsuarioService` |
+
 ## Participantes e Cargos
 
 **Líder:** FILIPE SOUZA DA CRUZ SANTOS  
