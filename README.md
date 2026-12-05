@@ -21,12 +21,23 @@ Os principais conceitos e práticas explorados na arquitetura do sistema incluem
 
 ## Funcionalidades
 
-- [x] Tela inicial do adotante com cards dos pets disponíveis
-- [x] Perfil detalhado do pet com galeria de fotos
-- [x] Menu lateral de navegação
-- [x] Cadastro de Adotantes
-- [ ] Cadastro de pets (em construção)
-- [ ] Fluxo de adoção (em construção)
+- [x] Login para adotantes e para a equipe, com perfis de acesso
+- [x] Catálogo de pets com filtros (todos, cachorros, gatos), perfil detalhado e galeria de fotos
+- [x] Cadastro, edição e remoção de **pets**
+- [x] Cadastro, edição e remoção de **adotantes**
+- [x] Solicitação de adoção pelo adotante e controle do andamento pela equipe (pendente, em análise, aprovada, recusada, cancelada)
+- [x] Registro de **cuidados** com a saúde dos pets (vacinas, medicamentos, atendimentos)
+- [x] Gerenciamento de **usuários** da equipe (cadastro, desativação e reativação)
+- [x] Persistência em banco de dados SQLite
+- [x] Testes automatizados dos serviços
+
+## Tecnologias
+
+- Java 21
+- JavaFX 21.0.5 (interface gráfica, estilizada com CSS)
+- SQLite com ORMLite (persistência)
+- JUnit 5 (testes)
+- Maven (Maven Wrapper incluído, não precisa instalar o Maven)
 
 ## Participantes e Cargos
 
@@ -35,3 +46,7 @@ Os principais conceitos e práticas explorados na arquitetura do sistema incluem
 **Backend:** MIGUEL CAMARGO DE ANDRADE  
 **Engenheiro de QA/Testes:**  MARIANO GABRIEL DE AQUINO SANTOS  
 **Arquiteto de Software:** TIAGO SOUSA GUIMARAES  
+
+## Status
+
+Em desenvolvimento.
