@@ -25,7 +25,7 @@ Pelo `README.md` do projeto, fui designado **Engenheiro de QA/Testes**. As respo
 
 | Responsabilidade | O que fiz | Evidência |
 |---|---|---|
-| Testes automatizados | Testes JUnit 5 da camada de serviço do backend (24 testes) | [`backend/src/test/java/com/grupo9/adocao/service/ServicosTest.java`](https://github.com/POO-EC-2026-2/grupo9/blob/main/backend/src/test/java/com/grupo9/adocao/service/ServicosTest.java) |
+| Testes automatizados | Testes JUnit 5 da camada de serviço do backend (24 testes) | [`projetoAdocaoAnimais/src/test/java/com/grupo9/adocao/service`](https://github.com/POO-EC-2026-2/grupo9/tree/main/projetoAdocaoAnimais/src/test/java/com/grupo9/adocao/service) |
 | Planejamento | Plano de testes com escopo, requisitos (RF01 a RF16), técnicas, ambiente, critérios de aceite e riscos | [`qa/plano-de-testes.md`](../qa/plano-de-testes.md) |
 | Casos de teste | 24 casos automatizados (CT01 a CT24) e 28 manuais (TF01 a TF28), todos ligados a requisitos | [`qa/casos-de-teste.md`](../qa/casos-de-teste.md) |
 | Rastreabilidade | Matriz requisito × caso de teste × método JUnit × status | [`qa/matriz-rastreabilidade.md`](../qa/matriz-rastreabilidade.md) |
