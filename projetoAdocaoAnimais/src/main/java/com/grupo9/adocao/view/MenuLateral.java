@@ -26,6 +26,14 @@ public class MenuLateral extends VBox {
         getChildren().add(logo);
     }
 
+    /** Linha de texto com quem está usando o sistema (nome e papel). */
+    public void adicionarUsuario(String nome, String papel) {
+        Label linha = new Label(nome + "\n" + papel);
+        linha.getStyleClass().add("menu-usuario");
+        linha.setWrapText(true);
+        getChildren().add(linha);
+    }
+
     public void adicionarSecao(String titulo) {
         Label secao = new Label(titulo.toUpperCase());
         secao.getStyleClass().add("menu-secao");
