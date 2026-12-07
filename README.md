@@ -44,12 +44,12 @@ Os principais conceitos e práticas explorados na arquitetura do sistema incluem
 Precisa só do JDK 21. O Maven é baixado automaticamente pelo wrapper na primeira execução.
 
 ```
-cd frontend
-.\mvnw javafx:run     # Windows (PowerShell)
+cd projetoAdocaoAnimais
+.\mvnw.cmd javafx:run     # Windows (PowerShell)
 ./mvnw javafx:run      # Linux/Mac
 ```
 
-Também dá para abrir a pasta `frontend` como projeto Maven no IntelliJ/VS Code e rodar a classe `com.grupo9.adocao.Launcher`.
+Também dá para abrir a pasta `projetoAdocaoAnimais` como projeto Maven no IntelliJ/VS Code e rodar a classe `com.grupo9.adocao.Launcher`.
 
 Para rodar os testes: `./mvnw test` (usam um SQLite em memória, sem mexer no `adocao.db`).
 
